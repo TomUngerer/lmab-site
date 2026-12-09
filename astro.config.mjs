@@ -17,9 +17,9 @@ async function walk(dir) {
 }
 
 /**
- * src/styles/global.css is the app's own stylesheet, copied in as it is so the site stays in step with the app. The
- * site uses a small part of it, so after the build each CSS file keeps only the rules the built pages (and their
- * scripts) can match. The copy in src/ stays whole; only dist/ is trimmed. Variables, keyframes and @font-face are kept.
+ * src/styles/global.css is the part of the app's stylesheet the site uses, already trimmed. This pass is the guard for
+ * when it's copied over again from the app whole: after the build each CSS file keeps only the rules the built pages
+ * (and their scripts) can match. Only dist/ is trimmed. Variables, keyframes and @font-face are kept.
  */
 function trimAppCss() {
   return {

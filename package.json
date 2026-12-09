@@ -15,6 +15,6 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
-    "purgecss": "^7.0.2"
+    "purgecss": "^9.1.0"
   }
 }
