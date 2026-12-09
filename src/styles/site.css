@@ -125,6 +125,21 @@ body.site > main {
 .ask-sent[hidden] {
 	display: none;
 }
+/* Each field under its name. The field's edge is --muted mixed into the card (3.5:1 on it): the app's --line
+   (1.4:1) is a divider, too faint to show where a field you type in begins and ends (WCAG 1.4.11). */
+.ask-field {
+	display: block;
+}
+.ask-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--faded);
+}
+.ask-form .search {
+	border-color: color-mix(in srgb, var(--muted) 60%, var(--surface));
+}
 /* The app's focus (its guest-list field): the orange edge, not the browser's blue ring. */
 .ask-form .search:focus {
 	outline: none;
@@ -224,17 +239,19 @@ body.site > main {
 	margin: 12px 0 28px;
 }
 
-/* Footer: the icon over the credit, then the app's address, on the centre line like the page. */
+/* Footer: the credit and the app's address side by side on the centre line, on the plain page colour (no leather).
+   One row keeps the page to one screen; on the narrowest phones it still fits (about 230px of 288). */
 .site-foot {
-	padding: 20px 0 calc(20px + env(safe-area-inset-bottom));
+	padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
 	border-top: 1px solid var(--nav-line);
-	background: #111;
+	background: var(--bg);
 }
 .site-foot .wrap {
 	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	gap: 8px 28px;
 	text-align: center;
 }
 .site-foot p {
@@ -242,25 +259,11 @@ body.site > main {
 	font-size: 0.85rem;
 	color: var(--faded);
 }
-.site-foot-name {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 6px;
-}
-/* The app icon in a black disc, its centre on the footer's top edge: half over the page, half over the footer.
-   50px icon + 4px around = 58px; it rises by the footer's top padding (20px) plus half the disc (29px). The round
-   corners also clip the icon file's dark square corners (icon-192, sharp on 2x and 3x screens). */
-.site-foot-name {
-	gap: 10px;
-}
-.site-foot-name img {
-	display: block;
-	box-sizing: content-box;
-	padding: 4px;
-	margin-top: calc(-20px - 29px);
-	border-radius: 50%;
-	background: #111;
+/* Both links are a 44px-tall target for a thumb: padding on an inline link widens what takes the tap without moving
+   the text (the negative margin gives the sides back). The 28px gap keeps the two targets 12px apart. */
+.site-foot a {
+	padding: 15px 8px;
+	margin: 0 -8px;
 }
 .site-foot-app {
 	font: 600 0.8rem var(--mono);

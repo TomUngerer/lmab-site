@@ -11,7 +11,9 @@ export const langName: Record<Lang, string> = { fr: 'Français', en: 'English' }
 export const copy = {
   fr: {
     description: "L'app du groupe : dates, feuilles de route, voyages, répètes, setlists et paroles, sur le téléphone de chacun.",
-    lead: "Les dates, les voyages, les répètes, les setlists et les paroles. Dans une seule app, sur le téléphone de chaque membre, faite pour être lue d'un coup d'œil dans le van, en loge ou sur le pied de micro.",
+    // What it is first (the logo only names it), then what it ends: PRODUCT.md's « Product Purpose ».   keeps « : »
+    // off the start of a line.
+    lead: "L'app du groupe : les dates, les voyages, les répètes, les setlists et les paroles, sur le téléphone de chacun. Fini de fouiller les messages et les tableurs pour savoir où être, quand, et quoi jouer ou chanter.",
     ask: 'Demander un lien',
     askSubject: 'Un lien pour mon groupe',
     signIn: "J'ai déjà un compte",
@@ -29,15 +31,18 @@ export const copy = {
       failed: "L'envoi n'a pas marché. Réessaie, ou écris à",
       offline: 'Pas de connexion : réessaie quand tu as du réseau.',
     },
-    note: 'Sur invitation · En français et en anglais · iPhone et Android, sans store',
+    // It's a web app: nothing to get from a store, and it runs on a computer as well as a phone.
+    note: 'Sur invitation · En français et en anglais · Sur téléphone et ordinateur, sans store',
     langLabel: 'Langue',
+    // The footer's credit, before the name. « Créée »: the app (une app) is feminine.
+    credit: 'une app créée par',
     notFound: 'Page introuvable',
     notFoundText: 'Cette adresse ne mène nulle part.',
     notFoundBack: "Retour à l'accueil",
   },
   en: {
     description: "The band's app: dates, day sheets, travel, rehearsals, setlists and lyrics, on everyone's phone.",
-    lead: 'Dates, travel, rehearsals, setlists and lyrics. One app, on every member’s phone, made to be read at a glance in the van, backstage or on the mic stand.',
+    lead: 'The band’s app: dates, travel, rehearsals, setlists and lyrics, on everyone’s phone. No more digging through messages and spreadsheets to know where to be, when, and what to play or sing.',
     ask: 'Ask for a link',
     askSubject: 'A link for my band',
     signIn: 'I already have an account',
@@ -55,8 +60,9 @@ export const copy = {
       failed: 'That didn’t go through. Try again, or write to',
       offline: 'No connection: try again when you have signal.',
     },
-    note: 'By invitation · In English and French · iPhone and Android, no app store',
+    note: 'By invitation · In English and French · On phone and computer, no app store',
     langLabel: 'Language',
+    credit: 'an app by',
     notFound: 'Page not found',
     notFoundText: 'This address doesn’t lead anywhere.',
     notFoundBack: 'Back to the home page',

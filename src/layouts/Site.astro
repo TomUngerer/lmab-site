@@ -1,4 +1,5 @@
 ---
+import "../styles/fonts.css"
 import "../styles/global.css"
 import "../styles/site.css"
 import { APP_NAME, APP_TAGLINE, APP_URL, SITE_URL } from "../lib/brand"
@@ -14,7 +15,7 @@ interface Props {
 	title?: string
 }
 const { lang, title = `${APP_NAME} · ${APP_TAGLINE}` } = Astro.props
-const { description, langLabel } = copy[lang]
+const { description, langLabel, credit } = copy[lang]
 const canonical = new URL(Astro.url.pathname, SITE_URL).href
 ---
 
@@ -55,17 +56,20 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).href
 		<link rel="icon" href="/favicon.png" sizes="64x64" type="image/png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href="/lmab-lamb.webp" as="image" type="image/webp" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- Every page's text is Sen (src/styles/fonts.css): fetched with the page rather than once the CSS is read. -->
 		<link
-			href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Sen:wght@400;500;600;700;800&display=swap"
-			rel="stylesheet"
+			rel="preload"
+			href="/fonts/sen-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
 		<title>{title}</title>
 	</head>
 	<body class="site">
 		<!-- One screen, no top bar: the hero carries the logo, and its buttons lead to the app. Only the language
-         switch sits above it, top right; each option is named in its own language. -->
+         switch sits above it, top right; each option is named in its own language. A screen reader hears « FR,
+         Français »: the visible letters first, so « click FR » still finds it by voice. -->
 		<div class="wrap site-lang-bar">
 			<nav class="site-lang" aria-label={langLabel}>
 				{LANGS.map((l) => (
@@ -73,9 +77,9 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).href
 						href={homeHref[l]}
 						hreflang={l}
 						lang={l}
-						aria-label={langName[l]}
 						aria-current={l === lang ? "page" : undefined}>
 						{l.toUpperCase()}
+						<span class="sr-only">, {langName[l]}</span>
 					</a>
 				))}
 			</nav>
@@ -85,10 +89,9 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).href
 		</main>
 		<footer class="site-foot">
 			<div class="wrap">
-				<!-- The app icon (the lockup in its disc) above the credit: decoration, the text says it all. -->
 				<p class="site-foot-name">
 					<span>
-						an app by{" "}
+						{credit}{" "}
 						<a
 							href="https://tomungerer.com"
 							target="_blank"

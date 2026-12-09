@@ -51,43 +51,48 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 				</a>
 			</div>
 			{/* The request, like the app's sign-in card: it lands in the app (/nouveau-groupe/, « Demandes »), and
-			    Tom answers with the link by e-mail. `website` is for bots only: people never see it. */}
+			    Tom answers with the link by e-mail. `website` is for bots only: people never see it.
+			    Each field's name stays above it while it's filled in (a placeholder would vanish at the first letter). */}
 			<form class="card ask-form" data-ask-form data-url={REQUEST_URL} hidden>
-				<input
-					class="search"
-					name="name"
-					autocomplete="name"
-					placeholder={f.name}
-					aria-label={f.name}
-					maxlength="80"
-					required
-				/>
-				<input
-					class="search"
-					name="email"
-					type="email"
-					autocomplete="email"
-					placeholder={f.email}
-					aria-label={f.email}
-					maxlength="200"
-					required
-				/>
-				<input
-					class="search"
-					name="band"
-					autocomplete="organization"
-					placeholder={f.band}
-					aria-label={f.band}
-					maxlength="80"
-					required
-				/>
-				<textarea
-					class="search"
-					name="message"
-					rows="3"
-					placeholder={f.message}
-					aria-label={f.message}
-					maxlength="1000"></textarea>
+				<label class="ask-field">
+					<span class="ask-label">{f.name}</span>
+					<input
+						class="search"
+						name="name"
+						autocomplete="name"
+						maxlength="80"
+						required
+					/>
+				</label>
+				<label class="ask-field">
+					<span class="ask-label">{f.email}</span>
+					<input
+						class="search"
+						name="email"
+						type="email"
+						autocomplete="email"
+						maxlength="200"
+						required
+					/>
+				</label>
+				<label class="ask-field">
+					<span class="ask-label">{f.band}</span>
+					<input
+						class="search"
+						name="band"
+						autocomplete="organization"
+						maxlength="80"
+						required
+					/>
+				</label>
+				<label class="ask-field">
+					<span class="ask-label">{f.message}</span>
+					<textarea
+						class="search"
+						name="message"
+						rows="3"
+						maxlength="1000"></textarea>
+				</label>
 				<input type="hidden" name="lang" value={lang} />
 				<input
 					class="ask-trap"
