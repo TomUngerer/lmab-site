@@ -3035,6 +3035,9 @@ main :is(.card, .f-fold)[id] { scroll-margin-top: calc(83px + env(safe-area-inse
 .new-band-form .filter { margin: 0; padding: 0; }
 .band-links { margin-top: 16px; }
 .band-links .todo-item { align-items: center; }
+/* Requests from the front site: what the person wrote, as written, then the answers under it. */
+.band-request-message { display: block; margin-top: 4px; color: var(--faded); white-space: pre-wrap; overflow-wrap: anywhere; }
+.band-links .todo-row > .actions { padding: 0 12px 12px 8px; margin: 0; }
 
 /* Switching band (Shell.tsx BandMenu): the old band's page is hidden while Accueil loads, so it never shows « Introuvable ». */
 body.band-switching main.wrap { visibility: hidden; }

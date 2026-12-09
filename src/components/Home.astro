@@ -1,5 +1,5 @@
 ---
-import { APP_NAME, APP_TAGLINE, APP_URL, CONTACT_EMAIL } from "../lib/brand"
+import { APP_NAME, APP_TAGLINE, APP_URL, CONTACT_EMAIL, REQUEST_URL } from "../lib/brand"
 import { copy, type Lang } from "../lib/i18n"
 
 /** The whole page, in one language: src/pages/index.astro (French) and src/pages/en/index.astro (English). */
@@ -10,6 +10,8 @@ const { lang } = Astro.props
 const t = copy[lang]
 
 // A new band starts from a link (bandInvites in the app): nobody signs up without one, so the main action asks for it.
+// The button opens the form below; without the page's script it stays what it was, an e-mail to Tom.
+const f = t.form
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubject)}`
 ---
 
@@ -32,13 +34,89 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 				</span>
 			</h1>
 			<p class="hero-lead">{t.lead}</p>
-			<div class="actions">
-				<a class="btn primary btn-lg" href={mailto}>
+			<div class="actions" data-ask-actions>
+				<a class="btn primary btn-lg" href={mailto} data-ask-open>
 					{t.ask}
 				</a>
 				<a class="btn btn-lg" href={APP_URL}>
 					{t.signIn}
 				</a>
+			</div>
+			{/* The request, like the app's sign-in card: it lands in the app (/nouveau-groupe/, « Demandes »), and
+			    Tom answers with the link by e-mail. `website` is for bots only: people never see it. */}
+			<form class="card ask-form" data-ask-form data-url={REQUEST_URL} hidden>
+				<input
+					class="search"
+					name="name"
+					autocomplete="name"
+					placeholder={f.name}
+					aria-label={f.name}
+					maxlength="80"
+					required
+				/>
+				<input
+					class="search"
+					name="email"
+					type="email"
+					autocomplete="email"
+					placeholder={f.email}
+					aria-label={f.email}
+					maxlength="200"
+					required
+				/>
+				<input
+					class="search"
+					name="band"
+					autocomplete="organization"
+					placeholder={f.band}
+					aria-label={f.band}
+					maxlength="80"
+					required
+				/>
+				<textarea
+					class="search"
+					name="message"
+					rows="3"
+					placeholder={f.message}
+					aria-label={f.message}
+					maxlength="1000"></textarea>
+				<input type="hidden" name="lang" value={lang} />
+				<input
+					class="ask-trap"
+					name="website"
+					tabindex="-1"
+					autocomplete="off"
+					aria-hidden="true"
+				/>
+				<p
+					class="ask-error"
+					role="alert"
+					data-ask-error
+					data-invalid={f.invalid}
+					data-failed={f.failed}
+					data-offline={f.offline}
+					hidden>
+				</p>
+				<div class="actions">
+					<button
+						class="btn primary btn-lg"
+						type="submit"
+						data-sending={f.sending}>
+						{f.send}
+					</button>
+					<button class="btn btn-lg" type="button" data-ask-cancel>
+						{f.cancel}
+					</button>
+				</div>
+			</form>
+			<div
+				class="card ask-sent"
+				role="status"
+				tabindex="-1"
+				data-ask-sent
+				hidden>
+				<p><strong>{f.sent}</strong></p>
+				<p>{f.sentText} <span class="ask-email" data-ask-email></span>.</p>
 			</div>
 			{/* Each « · » part stays whole (never « En français et en / anglais »), and the « · » ends its line rather than starting the next. */}
 			<p class="hero-note">
@@ -54,3 +132,65 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 		</div>
 	</div>
 </section>
+
+<script>
+	// « Demander un lien »: the button opens the form in its place, the form posts to the app's backend
+	// (a plain form body, so no CORS preflight), and the answer replaces the form.
+	const open = document.querySelector<HTMLAnchorElement>("[data-ask-open]")
+	const actions = document.querySelector<HTMLElement>("[data-ask-actions]")
+	const form = document.querySelector<HTMLFormElement>("[data-ask-form]")
+	const sent = document.querySelector<HTMLElement>("[data-ask-sent]")
+	const error = document.querySelector<HTMLElement>("[data-ask-error]")
+	const submit = form?.querySelector<HTMLButtonElement>("[type=submit]")
+	if (open && actions && form && sent && error && submit) {
+		const label = submit.textContent ?? ""
+		const show = (formOpen: boolean) => {
+			actions.hidden = formOpen
+			form.hidden = !formOpen
+			if (formOpen) form.querySelector("input")?.focus()
+			else open.focus()
+		}
+		const fail = (text: string, withMail = false) => {
+			error.textContent = text
+			// Cloudflare hides the address in the page's HTML and puts it back on load: the button's href has it by now.
+			if (withMail) {
+				const a = document.createElement("a")
+				a.href = open.href
+				a.textContent = open.href.replace(/^mailto:/, "").split("?")[0]
+				error.append(" ", a, ".")
+			}
+			error.hidden = false
+		}
+		open.addEventListener("click", (e) => {
+			e.preventDefault()
+			show(true)
+		})
+		form.querySelector("[data-ask-cancel]")?.addEventListener("click", () => show(false))
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault()
+			error.hidden = true
+			submit.disabled = true
+			submit.textContent = submit.dataset.sending ?? label
+			const data = new FormData(form)
+			const body = new URLSearchParams()
+			data.forEach((value, key) => body.append(key, String(value)))
+			try {
+				const res = await fetch(form.dataset.url ?? "", { method: "POST", body })
+				if (res.ok) {
+					const email = sent.querySelector("[data-ask-email]")
+					if (email) email.textContent = String(data.get("email")).trim()
+					form.hidden = true
+					sent.hidden = false
+					sent.focus()
+				} else if (res.status === 400) fail(error.dataset.invalid ?? "")
+				else fail(error.dataset.failed ?? "", true)
+			} catch {
+				if (navigator.onLine) fail(error.dataset.failed ?? "", true)
+				else fail(error.dataset.offline ?? "")
+			} finally {
+				submit.disabled = false
+				submit.textContent = label
+			}
+		})
+	}
+</script>

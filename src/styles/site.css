@@ -102,6 +102,76 @@ body.site > main {
 	color: var(--muted);
 	text-wrap: balance;
 }
+/* « Demander un lien »: the app's sign-in card, in the buttons' place. Text reads from the left inside it; the card
+   itself stays on the page's centre line. */
+.ask-form,
+.ask-sent {
+	width: min(100%, 400px);
+	margin: 0;
+	text-align: left;
+	animation: ask-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero .actions[hidden],
+.ask-form[hidden],
+.ask-sent[hidden] {
+	display: none;
+}
+/* The app's focus (its guest-list field): the orange edge, not the browser's blue ring. */
+.ask-form .search:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: var(--f-focus);
+}
+.ask-form textarea.search {
+	display: block;
+	min-height: 84px;
+	resize: vertical;
+}
+.hero .ask-form .actions {
+	justify-content: flex-start;
+}
+.ask-error {
+	margin: 0 0 12px;
+	font-size: 0.9rem;
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+.ask-sent p {
+	margin: 0;
+}
+.ask-sent p + p {
+	margin-top: 6px;
+	color: var(--faded);
+}
+.ask-sent:focus {
+	outline: none;
+}
+.ask-email {
+	color: var(--text);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+/* For bots: off-screen rather than display:none, which some of them skip. */
+.ask-trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+@keyframes ask-in {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ask-form,
+	.ask-sent {
+		animation: none;
+	}
+}
+
 /* Narrow phones: the two buttons one above the other, the same width, rather than wrapping unevenly. */
 @media (max-width: 479px) {
 	.hero {
@@ -125,6 +195,10 @@ body.site > main {
 	}
 	.hero .actions .btn {
 		justify-content: center;
+	}
+	/* Inside the card, the buttons fill it the same way. */
+	.hero .ask-form .actions {
+		max-width: none;
 	}
 }
 
