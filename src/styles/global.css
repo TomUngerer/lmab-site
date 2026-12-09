@@ -1151,6 +1151,13 @@ button.top-band[aria-expanded="true"] svg { transform: rotate(-90deg); }
 .top-band-check { width: 16px; display: inline-flex; color: var(--accent-text); }
 .top-band-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-band-role { font-size: 0.8rem; color: var(--muted); }
+/* The owners' part (Admin LMAB): set off by a line, its icons quiet, the count of new requests in the one colour that means "act". */
+.top-band-owner { padding-top: 10px; border-top: 1px solid var(--line); margin-inline: 0; padding-inline: 10px; }
+.top-band-panel li a .top-band-check { color: var(--muted); }
+.top-band-count {
+  min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: var(--r-pill);
+  display: inline-grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 700 0.75rem var(--mono);
+}
 .top-band-link {
   display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 10px; margin-top: 4px;
   border-top: 1px solid var(--line); color: var(--text); text-decoration: none;
@@ -3038,6 +3045,8 @@ main :is(.card, .f-fold)[id] { scroll-margin-top: calc(83px + env(safe-area-inse
 /* Requests from the front site: what the person wrote, as written, then the answers under it. */
 .band-request-message { display: block; margin-top: 4px; color: var(--faded); white-space: pre-wrap; overflow-wrap: anywhere; }
 .band-links .todo-row > .actions { padding: 0 12px 12px 8px; margin: 0; }
+/* On /demandes/ the list is the whole card: no gap above its first request. */
+.band-links.band-requests { margin-top: 0; }
 
 /* Switching band (Shell.tsx BandMenu): the old band's page is hidden while Accueil loads, so it never shows « Introuvable ». */
 body.band-switching main.wrap { visibility: hidden; }
