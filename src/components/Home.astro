@@ -1,0 +1,56 @@
+---
+import { APP_NAME, APP_TAGLINE, APP_URL, CONTACT_EMAIL } from "../lib/brand"
+import { copy, type Lang } from "../lib/i18n"
+
+/** The whole page, in one language: src/pages/index.astro (French) and src/pages/en/index.astro (English). */
+interface Props {
+	lang: Lang
+}
+const { lang } = Astro.props
+const t = copy[lang]
+
+// A new band starts from a link (bandInvites in the app): nobody signs up without one, so the main action asks for it.
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubject)}`
+---
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div class="hero-text">
+			{/* The lockup from the app's sign-in page (LmabLockup in src/islands/brand.tsx): the lamb, and the tagline
+            spaced to the logo's exact width whatever the mono font (textLength stretches the gaps, never the letters). */}
+			<h1 class="brand signin-brand hero-brand">
+				<span
+					class="lmab"
+					role="img"
+					aria-label={`${APP_NAME}, ${APP_TAGLINE}`}>
+					<span class="lmab-mark"></span>
+					<svg class="lmab-tag" viewBox="0 0 220 14" aria-hidden="true">
+						<text x="0" y="11" textLength="220" lengthAdjust="spacing">
+							{APP_TAGLINE}
+						</text>
+					</svg>
+				</span>
+			</h1>
+			<p class="hero-lead">{t.lead}</p>
+			<div class="actions">
+				<a class="btn primary btn-lg" href={mailto}>
+					{t.ask}
+				</a>
+				<a class="btn btn-lg" href={APP_URL}>
+					{t.signIn}
+				</a>
+			</div>
+			{/* Each « · » part stays whole (never « En français et en / anglais »), and the « · » ends its line rather than starting the next. */}
+			<p class="hero-note">
+				{t.note.split(" · ").map((part, i, parts) => (
+					<>
+						<span class="nw">
+							{part}
+							{i < parts.length - 1 && " ·"}
+						</span>{" "}
+					</>
+				))}
+			</p>
+		</div>
+	</div>
+</section>
