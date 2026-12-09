@@ -3042,11 +3042,33 @@ main :is(.card, .f-fold)[id] { scroll-margin-top: calc(83px + env(safe-area-inse
 .new-band-form .filter { margin: 0; padding: 0; }
 .band-links { margin-top: 16px; }
 .band-links .todo-item { align-items: center; }
-/* Requests from the front site: what the person wrote, as written, then the answers under it. */
-.band-request-message { display: block; margin-top: 4px; color: var(--faded); white-space: pre-wrap; overflow-wrap: anywhere; }
-.band-links .todo-row > .actions { padding: 0 12px 12px 8px; margin: 0; }
-/* On /demandes/ the list is the whole card: no gap above its first request. */
-.band-links.band-requests { margin-top: 0; }
+/* /demandes/ (newBand.tsx BandRequests): each request a block, separated by hairlines. The band's name in the
+   display face; who asked on one line; their word set apart, as quoted. */
+.req-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.req { padding: 14px 0 16px; }
+.req + .req { border-top: 1px solid var(--line); }
+.req:last-child { padding-bottom: 4px; }
+.req-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.req-band { font: 700 1.35rem/1.15 var(--display); letter-spacing: 0.01em; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.req-when { flex: none; font: 500 0.78rem var(--mono); color: var(--muted); }
+.req-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 4px 0 0; font-size: 0.9rem; color: var(--faded); }
+.req-who a { color: var(--faded); overflow-wrap: anywhere; }
+.req-lang { padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r-pill); font: 600 0.68rem var(--mono); letter-spacing: 0.06em; color: var(--muted); }
+.req-msg {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--text) 5%, transparent); border: 1px solid var(--line);
+  color: var(--text); font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.req .actions { margin-top: 14px; }
+.req-sent .req-band { font-size: 1.1rem; }
+.req-sent .actions { margin-top: 10px; }
+.req-until { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+.req-pill-sent { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.req-count { min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: var(--r-pill); display: inline-grid; place-items: center; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); font: 700 0.72rem var(--mono); letter-spacing: 0; }
+.req-empty { margin: 8px 0 2px; }
+/* Copy and Remove on a sent link: buttons, but quieter than the one that sends. */
+.btn.btn-quiet { background: transparent; border-color: transparent; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .btn.btn-quiet:hover { color: var(--text); border-color: var(--line); } }
 
 /* Switching band (Shell.tsx BandMenu): the old band's page is hidden while Accueil loads, so it never shows « Introuvable ». */
 body.band-switching main.wrap { visibility: hidden; }
