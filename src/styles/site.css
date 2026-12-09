@@ -52,9 +52,18 @@
 	padding: 12px 20px;
 	font-size: 0.95rem;
 	border-radius: var(--r-md);
+	justify-content: center;
 }
 .btn:active {
 	translate: 0 1px;
+}
+
+.ask-form .actions [data-ask-cancel] {
+	flex: 1;
+}
+
+.ask-form .actions [data-sending] {
+	min-width: 50%;
 }
 
 /* One screen at every size: the page is a column as tall as the screen (svh: with the browser's bars showing), the
