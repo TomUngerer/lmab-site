@@ -1,5 +1,11 @@
 ---
-import { APP_NAME, APP_TAGLINE, APP_URL, CONTACT_EMAIL, REQUEST_URL } from "../lib/brand"
+import {
+	APP_NAME,
+	APP_TAGLINE,
+	APP_URL,
+	CONTACT_EMAIL,
+	REQUEST_URL,
+} from "../lib/brand"
 import { copy, type Lang } from "../lib/i18n"
 
 /** The whole page, in one language: src/pages/index.astro (French) and src/pages/en/index.astro (English). */
@@ -33,7 +39,9 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 					</svg>
 				</span>
 			</h1>
-			<p class="hero-lead">{t.lead}</p>
+			<p class="hero-lead" data-hero-lead>
+				{t.lead}
+			</p>
 			<div class="actions" data-ask-actions>
 				<a class="btn primary btn-lg" href={mailto} data-ask-open>
 					{t.ask}
@@ -95,8 +103,7 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 					data-invalid={f.invalid}
 					data-failed={f.failed}
 					data-offline={f.offline}
-					hidden>
-				</p>
+					hidden></p>
 				<div class="actions">
 					<button
 						class="btn primary btn-lg"
@@ -115,8 +122,12 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 				tabindex="-1"
 				data-ask-sent
 				hidden>
-				<p><strong>{f.sent}</strong></p>
-				<p>{f.sentText} <span class="ask-email" data-ask-email></span>.</p>
+				<p>
+					<strong>{f.sent}</strong>
+				</p>
+				<p>
+					{f.sentText} <span class="ask-email" data-ask-email></span>.
+				</p>
 			</div>
 			{/* Each « · » part stays whole (never « En français et en / anglais »), and the « · » ends its line rather than starting the next. */}
 			<p class="hero-note">
@@ -141,10 +152,12 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 	const form = document.querySelector<HTMLFormElement>("[data-ask-form]")
 	const sent = document.querySelector<HTMLElement>("[data-ask-sent]")
 	const error = document.querySelector<HTMLElement>("[data-ask-error]")
+	const heroLead = document.querySelector<HTMLElement>("[data-hero-lead]")
 	const submit = form?.querySelector<HTMLButtonElement>("[type=submit]")
 	if (open && actions && form && sent && error && submit) {
 		const label = submit.textContent ?? ""
 		const show = (formOpen: boolean) => {
+			if (heroLead) heroLead.hidden = formOpen
 			actions.hidden = formOpen
 			form.hidden = !formOpen
 			if (formOpen) form.querySelector("input")?.focus()
@@ -165,7 +178,9 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 			e.preventDefault()
 			show(true)
 		})
-		form.querySelector("[data-ask-cancel]")?.addEventListener("click", () => show(false))
+		form
+			.querySelector("[data-ask-cancel]")
+			?.addEventListener("click", () => show(false))
 		form.addEventListener("submit", async (e) => {
 			e.preventDefault()
 			error.hidden = true
@@ -175,7 +190,10 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.askSubjec
 			const body = new URLSearchParams()
 			data.forEach((value, key) => body.append(key, String(value)))
 			try {
-				const res = await fetch(form.dataset.url ?? "", { method: "POST", body })
+				const res = await fetch(form.dataset.url ?? "", {
+					method: "POST",
+					body,
+				})
 				if (res.ok) {
 					const email = sent.querySelector("[data-ask-email]")
 					if (email) email.textContent = String(data.get("email")).trim()

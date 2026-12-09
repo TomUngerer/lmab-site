@@ -94,7 +94,7 @@ body.site > main {
 	width: min(320px, 72vw);
 }
 .hero-lead {
-	margin: 28px 0 28px;
+	margin: 0 0 28px;
 	max-width: 32em;
 	font-size: 1.1rem;
 	color: var(--faded);
@@ -191,7 +191,7 @@ body.site > main {
 		width: min(260px, 66vw);
 	}
 	.hero-lead {
-		margin: 22px 0 24px;
+		margin: 0 0 24px;
 		font-size: 1.02rem;
 	}
 	.hero .actions {

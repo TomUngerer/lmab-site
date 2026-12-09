@@ -8320,7 +8320,7 @@ body:has(.signin-screen) .nav {
 	display: none;
 }
 .signin-brand {
-	margin: 0;
+	margin: 0 0 22px;
 	font-size: 1.5rem;
 }
 .signin-card {
