@@ -7,4 +7,4 @@ export const APP_URL = 'https://lmab.app/';
 /** This site. Used for the canonical link and the share card. */
 export const SITE_URL = 'https://letsmakeaband.com';
 /** Where a band asks to join (the app is on invitation only): « Demander un lien » writes here. */
-export const CONTACT_EMAIL = 'tomungerer@gmail.com';
+export const CONTACT_EMAIL = 'contact@letsmakeaband.com';
