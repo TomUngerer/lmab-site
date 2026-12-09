@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import { APP_NAME, APP_TAGLINE, APP_URL, SITE_URL } from '../lib/brand';
+
+/**
+ * The front site's one layout: the app's fonts, colours and leather, but no tab bar, no sign-in and no service
+ * worker (public/sw.js is the app's and is never registered here). Unlike the app, it's meant to be found:
+ * indexable, with a description and a share card.
+ */
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${APP_NAME} · ${APP_TAGLINE}`,
+  description = "L'app du groupe : dates, feuilles de route, voyages, répètes, setlists et paroles, sur le téléphone de chacun.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+---
+
+<!doctype html>
+<!-- The app's one look, Ampli (global.css [data-material='ampli']): cream piping inside the cards, the orange-framed
+     grille cloth on the "now" card. The app sets it from a script; here it's simply written in. -->
+<html lang="fr" data-theme="dark" data-material="ampli">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/icon-512.png', SITE_URL).href} />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/lmab-lamb.webp" as="image" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Sen:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="site">
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${APP_NAME}, accueil`}>
+          <span class="lmab-mark" />
+        </a>
+        <nav class="nav site-nav" aria-label="Sections">
+          <a href="#route">Route</a>
+          <a href="#repete">Répète</a>
+          <a href="#groupe">Groupe</a>
+          <a href="#label">Labels</a>
+        </nav>
+        <a class="btn site-top-cta" href={APP_URL}>Ouvrir l'app</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <span class="lmab-mark" aria-hidden="true"></span>
+        <p>
+          <b>{APP_NAME}</b> · {APP_TAGLINE}<br />
+          <span class="muted">Fait par un groupe, pour les groupes.</span>
+        </p>
+        <a class="site-foot-app" href={APP_URL}>{new URL(APP_URL).host}</a>
+      </div>
+    </footer>
+  </body>
+</html>
