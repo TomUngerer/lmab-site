@@ -6,5 +6,5 @@ export const APP_TAGLINE = "Let's Make A Band";
 export const APP_URL = 'https://lmab.app/';
 /** This site. Used for the canonical link and the share card. */
 export const SITE_URL = 'https://letsmakeaband.com';
-/** Where a band asks to join (the app is on invitation only). Check the address receives mail before going live. */
-export const CONTACT_EMAIL = 'hello@letsmakeaband.com';
+/** Where a band asks to join (the app is on invitation only): « Demander un lien » writes here. */
+export const CONTACT_EMAIL = 'tomungerer@gmail.com';
