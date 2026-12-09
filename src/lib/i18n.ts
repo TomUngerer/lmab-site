@@ -17,6 +17,9 @@ export const copy = {
     signIn: "J'ai déjà un compte",
     note: 'Sur invitation · En français et en anglais · iPhone et Android, sans store',
     langLabel: 'Langue',
+    notFound: 'Page introuvable',
+    notFoundText: 'Cette adresse ne mène nulle part.',
+    notFoundBack: "Retour à l'accueil",
   },
   en: {
     description: "The band's app: dates, day sheets, travel, rehearsals, setlists and lyrics, on everyone's phone.",
@@ -26,5 +29,8 @@ export const copy = {
     signIn: 'I already have an account',
     note: 'By invitation · In English and French · iPhone and Android, no app store',
     langLabel: 'Language',
+    notFound: 'Page not found',
+    notFoundText: 'This address doesn’t lead anywhere.',
+    notFoundBack: 'Back to the home page',
   },
 } satisfies Record<Lang, unknown>;

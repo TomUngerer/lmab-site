@@ -1,0 +1,10 @@
+---
+import Site from "../layouts/Site.astro"
+import NotFound from "../components/NotFound.astro"
+import { APP_NAME } from "../lib/brand"
+import { copy } from "../lib/i18n"
+---
+
+<Site lang="fr" title={`${copy.fr.notFound} · ${APP_NAME}`}>
+	<NotFound lang="fr" />
+</Site>

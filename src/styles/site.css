@@ -128,6 +128,19 @@ body.site > main {
 	}
 }
 
+/* 404: the lamb alone, the app's « Page introuvable » in the display face, one way back. */
+.not-found .lmab-mark {
+	width: min(200px, 52vw);
+	height: auto;
+	margin-bottom: 28px;
+}
+.not-found h1 {
+	text-wrap: balance;
+}
+.not-found .hero-lead {
+	margin: 12px 0 28px;
+}
+
 /* Footer: the icon over the credit, then the app's address, on the centre line like the page. */
 .site-foot {
 	padding: 20px 0 calc(20px + env(safe-area-inset-bottom));

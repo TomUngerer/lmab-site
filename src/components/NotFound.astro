@@ -1,0 +1,23 @@
+---
+import { copy, homeHref, type Lang } from "../lib/i18n"
+
+/**
+ * An address that leads nowhere: src/pages/404.astro (French) and src/pages/en/404.astro (English). Cloudflare Pages
+ * serves the nearest 404.html with a real 404, so /en/… gets the English one and everything else the French.
+ * The lamb alone (the lockup's tagline belongs to the home page), the app's own words (« Page introuvable »), one way back.
+ */
+interface Props {
+	lang: Lang
+}
+const { lang } = Astro.props
+const t = copy[lang]
+---
+
+<section class="hero not-found">
+	<div class="wrap hero-text">
+		<span class="lmab-mark" aria-hidden="true"></span>
+		<h1>{t.notFound}</h1>
+		<p class="hero-lead">{t.notFoundText}</p>
+		<a class="btn primary btn-lg" href={homeHref[lang]}>{t.notFoundBack}</a>
+	</div>
+</section>
