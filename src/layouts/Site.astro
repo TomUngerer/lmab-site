@@ -5,8 +5,8 @@ import { APP_NAME, APP_TAGLINE, APP_URL, SITE_URL } from "../lib/brand"
 import { LANGS, copy, homeHref, langName, type Lang } from "../lib/i18n"
 
 /**
- * The front site's one layout: the app's fonts, colours and leather, but no tab bar, no sign-in and no service
- * worker (public/sw.js is the app's and is never registered here). Unlike the app, it's meant to be found:
+ * The front site's one layout: the app's fonts, colours and leather, but no tab bar, no sign-in, no service worker
+ * and no web manifest (the site isn't installed on a phone; the app is). Unlike the app, it's meant to be found:
  * indexable, with a description, a share card, and each language pointing search engines at the other (hreflang).
  */
 interface Props {
